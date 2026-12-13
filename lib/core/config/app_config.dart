@@ -1,0 +1,19 @@
+class AppConfig {
+  AppConfig._();
+
+  static const String appName = 'Gestión Flota';
+
+  static const String apiBaseUrl = 'http://127.0.0.1:8000/api/v1';
+
+  static const String cognitoClientId = '3qnhhc1nk45it76jvu6hrbdkot';
+
+  static const String cognitoIssuer =
+      'https://cognito-idp.us-east-1.amazonaws.com/us-east-1_xuhmXMlvk';
+
+  static const String cognitoDomain =
+      'https://us-east-1xuhmxmlvk.auth.us-east-1.amazoncognito.com';
+
+  static const String redirectUrl = 'cl.gestionflota.mobile://oauthredirect';
+
+  static const List<String> scopes = ['openid'];
+}
