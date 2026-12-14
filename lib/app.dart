@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'features/auth/presentation/pages/login_page.dart';
 import 'features/auth/presentation/pages/home_page.dart';
 import 'features/auth/presentation/providers/auth_provider.dart';
+import 'features/usuarios/presentation/pages/crear_usuario_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
@@ -12,10 +13,15 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
       GoRoute(path: '/home', builder: (context, state) => const HomePage()),
+      GoRoute(
+        path: '/usuarios/crear',
+        builder: (context, state) => const CrearUsuarioPage(),
+      ),
     ],
     redirect: (context, state) {
       final authState = ref.read(authProvider);
       final isAuthenticated = authState.asData?.value != null;
+      final user = ref.read(authProvider).asData?.value;
 
       final isLogin = state.matchedLocation == '/login';
 
@@ -24,6 +30,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
 
       if (isAuthenticated && isLogin) {
+        return '/home';
+      }
+
+      if (state.uri.path == '/usuarios/crear' &&
+          user?.esSuperadministrador != true) {
         return '/home';
       }
 

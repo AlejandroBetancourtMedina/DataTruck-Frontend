@@ -13,6 +13,11 @@ class AppConfig {
   static const String cognitoDomain =
       'https://us-east-1xuhmxmlvk.auth.us-east-1.amazoncognito.com';
 
+  static const String cognitoLogoutEndpoint = '$cognitoDomain/logout';
+
+  static const String logoutRedirectUrl =
+      'cl.gestionflota.mobile://oauthredirect';
+
   static const String redirectUrl = 'cl.gestionflota.mobile://oauthredirect';
 
   static const List<String> scopes = ['openid'];

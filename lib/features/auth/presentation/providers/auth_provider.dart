@@ -26,10 +26,9 @@ final authProvider = AsyncNotifierProvider<AuthNotifier, User?>(
 
 class AuthNotifier extends AsyncNotifier<User?> {
   @override
-  User? build() {
-    return null;
-  }
+  User? build() => null;
 
+  // Iniciar sesión
   Future<void> login() async {
     if (state.isLoading) return;
 
@@ -38,5 +37,15 @@ class AuthNotifier extends AsyncNotifier<User?> {
     state = await AsyncValue.guard(() async {
       return await ref.read(authServiceProvider).login();
     });
+  }
+
+  // Cerrar sesión
+
+  Future<void> logout() async {
+    try {
+      await ref.read(authServiceProvider).logout();
+    } finally {
+      state = const AsyncData(null);
+    }
   }
 }
