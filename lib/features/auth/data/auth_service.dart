@@ -13,11 +13,34 @@ class AuthService {
 
   AuthService({required this.tokenStorage, required this.apiClient});
 
+  Future<void> logout() async {
+    try {
+      await _appAuth.endSession(
+        EndSessionRequest(
+          postLogoutRedirectUrl: AppConfig.logoutRedirectUrl,
+          serviceConfiguration: AuthorizationServiceConfiguration(
+            authorizationEndpoint:
+                '${AppConfig.cognitoDomain}/oauth2/authorize',
+            tokenEndpoint: '${AppConfig.cognitoDomain}/oauth2/token',
+            endSessionEndpoint: AppConfig.cognitoLogoutEndpoint,
+          ),
+          additionalParameters: {
+            'client_id': AppConfig.cognitoClientId,
+            'logout_uri': AppConfig.logoutRedirectUrl,
+          },
+        ),
+      );
+    } finally {
+      await tokenStorage.clearTokens();
+    }
+  }
+
   Future<User> login() async {
     final result = await _appAuth.authorizeAndExchangeCode(
       AuthorizationTokenRequest(
         AppConfig.cognitoClientId,
         AppConfig.redirectUrl,
+        promptValues: ['login'],
         serviceConfiguration: AuthorizationServiceConfiguration(
           authorizationEndpoint: '${AppConfig.cognitoDomain}/oauth2/authorize',
           tokenEndpoint: '${AppConfig.cognitoDomain}/oauth2/token',
