@@ -26,7 +26,7 @@ final authProvider = AsyncNotifierProvider<AuthNotifier, User?>(
 
 class AuthNotifier extends AsyncNotifier<User?> {
   @override
-  User? build() => null;
+  Future<User?> build() => ref.read(authServiceProvider).restoreSession();
 
   // Iniciar sesión
   Future<void> login() async {
